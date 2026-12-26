@@ -79,27 +79,6 @@ A production-grade **Medical Domain B2B ERP** for hospitals, distributors, and a
 └── docs/               # Deployment & architecture guides
 ```
 
-## Documentation
-
-| Document | Description |
-|----------|-------------|
-| [docs/README.md](docs/README.md) | Index of all guides |
-| [docs/MANUAL_DEPLOYMENT.md](docs/MANUAL_DEPLOYMENT.md) | Run locally without Docker |
-| [docs/DOCKER_DEPLOYMENT.md](docs/DOCKER_DEPLOYMENT.md) | Docker Compose + Atlas |
-| [docs/KUBERNETES_DEPLOYMENT.md](docs/KUBERNETES_DEPLOYMENT.md) | EKS + AWS Load Balancer Controller |
-| [k8s/README.md](k8s/README.md) | `kubectl apply` order |
-| [docs/TERRAFORM_DEPLOYMENT.md](docs/TERRAFORM_DEPLOYMENT.md) | AWS infrastructure |
-| [terraform/README.md](terraform/README.md) | Terraform modules |
-| [docs/JENKINS_DEPLOYMENT.md](docs/JENKINS_DEPLOYMENT.md) | CI/CD pipelines |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Service boundaries & data flows |
-
-## Quick Start
-
-1. **Local:** [docs/MANUAL_DEPLOYMENT.md](docs/MANUAL_DEPLOYMENT.md) — HashRouter URLs like `http://localhost:5173/#/login`.
-2. **Docker Compose:** [docs/DOCKER_DEPLOYMENT.md](docs/DOCKER_DEPLOYMENT.md) — APIs only; Atlas via `docker/.env`; frontend elsewhere (e.g. S3 + CloudFront).
-3. **Kubernetes:** [docs/KUBERNETES_DEPLOYMENT.md](docs/KUBERNETES_DEPLOYMENT.md) + [k8s/README.md](k8s/README.md).
-4. **Terraform:** [docs/TERRAFORM_DEPLOYMENT.md](docs/TERRAFORM_DEPLOYMENT.md).
-
 ## Prerequisites
 
 | Tool | Notes |
@@ -109,12 +88,6 @@ A production-grade **Medical Domain B2B ERP** for hospitals, distributors, and a
 | Node.js 18+ | Frontend |
 | MongoDB | Local or Atlas; set **`MONGODB_URI`** (see each `.env.example`) |
 | Docker | Optional (Compose) |
-
-## Configuration
-
-- **`application.yml`** defaults use **local MongoDB** (`mongodb://127.0.0.1:27017/...`). Set **`MONGODB_URI`** for Atlas.
-- Copy **`.env.example` → `.env`** per service (gitignored). Load env before `java -jar`, e.g. `set -a && source .env && set +a` — see [MANUAL_DEPLOYMENT.md](docs/MANUAL_DEPLOYMENT.md).
-- **Same `JWT_SECRET`** on user-, product-, and order-service.
 
 ## Security Notes
 
@@ -134,8 +107,3 @@ cd user-service && mvn clean package -DskipTests
 
 `*/target/` and `frontend/dist/` are gitignored. Clean with `mvn clean` and delete `frontend/dist` if needed.
 
-## License
-
-Proprietary — **Edublitz — Powered by Greamio Technologies Pvt Ltd.**  
-See [LICENSE](LICENSE). All rights reserved.
-# Medinexus-Medical-b2b-erp
